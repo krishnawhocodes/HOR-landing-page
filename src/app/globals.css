@@ -1,0 +1,1500 @@
+@import "tailwindcss";
+
+/* ============================================================
+   HOUSE OF RIVAEM
+
+   The brief said the theme should follow the logo. The first build read that
+   as "make everything as loud as the mark" and came back looking like 1990s
+   merch. This one reads it the other way round.
+
+   The mark is a hand-painted scrawl. It is still the loudest thing on the
+   page -- it is now the ONLY loud thing. Every surface around it is quiet,
+   exact and dark, which is precisely what makes a scrawl read as deliberate
+   rather than dated. A fashion house puts its hand-drawn mark on a very clean
+   campaign for the same reason.
+
+   So: near-black ground, a Didone for the fashion, a mono for the floor, one
+   acid green used like a laser line rather than like paint. Everything that
+   used to be decoration is now motion -- the page earns its personality by
+   what it DOES as you move down it, not by what it shouts while standing
+   still.
+   ============================================================ */
+
+@theme {
+  /* The room. Cool near-black, not warm: this is a night shift under
+     fluorescent light, not a kraft-paper mood board. */
+  --color-ink: #07070a;
+  --color-ink-2: #0c0c11;
+  --color-ink-3: #131319;
+  --color-ink-4: #1c1c24;
+
+  --color-paper: #f4f4f1;
+  --color-paper-2: #e9e9e4;
+
+  /* The logo's own green. Used as a line, a node, a single word -- never as
+     a field. 11.8:1 on the ground. */
+  --color-lime: #b2d12e;
+  --color-lime-hot: #c9ec34;
+  /* 6.4:1 on paper, for the rare green word on a light band */
+  --color-lime-ink: #4f5f0e;
+
+  /* measured against --color-ink */
+  --color-smoke: #9a9aa2;   /* 7.14:1 */
+  --color-smoke-2: #7e7e88; /* 4.95:1 */
+  /* 2.3:1 -- rules, borders and ticks only. It is never allowed to carry a
+     word, however small or however "inactive" the word is. */
+  --color-dim: #4a4a54;
+
+  /* measured against --color-paper */
+  --color-on-paper: #121214;
+  --color-on-paper-2: #5a5a62;
+
+  --color-rule: rgba(244, 244, 241, 0.1);
+  --color-rule-2: rgba(244, 244, 241, 0.2);
+  --color-rule-ink: rgba(18, 18, 20, 0.14);
+
+  --font-display: var(--font-display), "Didot", "Bodoni MT", serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", monospace;
+  --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  /* A Didone can be set big because it is not shouting; the weight does the
+     work, not the mass. Nothing here fills a screen edge to edge. */
+  /* 2.3rem, not 2.75, at the floor: at 390 the old floor pushed
+     "A drawing goes in." onto two lines and stranded "in." on the second. */
+  --t-display: clamp(2.3rem, 7.4vw, 7.25rem);
+  --t-h2: clamp(2rem, 4.6vw, 4.25rem);
+  --t-h3: clamp(1.375rem, 2vw, 2rem);
+  --t-lead: clamp(1.0625rem, 1.15vw, 1.25rem);
+  --t-mono: 0.6875rem;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --measure: 82rem;
+  --rail: 0px;
+
+  /* One expo-out curve carries almost everything: it leaves fast and lands
+     slowly, which is what makes a move read as weighty rather than springy. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-both: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@media (min-width: 1100px) {
+  :root { --rail: 4.5rem; }
+}
+
+/* A Didone set at the display floor still wants about 310px to fit
+   "A drawing goes in." on one line. Below that the line breaks and leaves
+   "in." stranded, so on a narrow screen the floor itself comes down. */
+@media (max-width: 420px) {
+  :root { --t-display: clamp(1.9rem, 9vw, 2.3rem); }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-ink-4) var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, figure, blockquote, ol, ul, dl, dd, fieldset {
+  margin: 0;
+  padding: 0;
+}
+ol, ul { list-style: none; }
+fieldset { border: 0; min-inline-size: 0; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+::selection { background: var(--color-lime); color: var(--color-ink); }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  padding: 0.75rem 1.25rem;
+  /* it is a real target the moment it is focused, so it is sized like one */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.skip:focus { left: 0; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* The rail is the page's left margin on a wide screen: the thread runs in it
+   and the content clears it. */
+.wrap--rail { padding-left: calc(var(--gutter) + var(--rail)); }
+
+.sec { position: relative; padding-block: clamp(5rem, 11vh, 9rem); }
+.sec--tall { padding-block: clamp(7rem, 16vh, 12rem); }
+.sec--paper {
+  background: var(--color-paper);
+  color: var(--color-on-paper);
+}
+.sec--paper .lead,
+.sec--paper .copy { color: var(--color-on-paper-2); }
+.sec--paper .tag { color: var(--color-lime-ink); }
+.sec--paper .rule { background: var(--color-rule-ink); }
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-display);
+  line-height: 0.96;
+  letter-spacing: -0.022em;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--t-h2);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--t-h3);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+
+/* The one place the Didone is allowed to be expressive. Used for the single
+   word in a headline that carries the idea. */
+.em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-lime);
+}
+.sec--paper .em { color: var(--color-lime-ink); }
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--color-smoke);
+  max-width: 44ch;
+}
+
+.copy {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  font-weight: 300;
+  color: var(--color-smoke);
+  max-width: 54ch;
+}
+
+/* The floor's own voice: everything a unit writes down. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  line-height: 1.4;
+}
+.tag--dim { color: var(--color-smoke-2); }
+
+.num {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.rule { height: 1px; width: 100%; background: var(--color-rule); border: 0; }
+
+/* ============================================================
+   REVEAL
+
+   Scoped to html.js, so with no script the page renders fully composed.
+   Nothing is hidden from a reader, a crawler or a checker by default.
+   ============================================================ */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--ry, 18px));
+  transition:
+    opacity 900ms var(--ease),
+    transform 1100ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal].on { opacity: 1; transform: none; }
+
+/* A line of display type does not fade in -- it rises out from behind its own
+   baseline, the way a printed line appears as the paper feeds through. */
+.line { display: block; overflow: hidden; }
+.line > span { display: block; }
+.js .line > span {
+  transform: translateY(105%);
+  transition: transform 1100ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+.js [data-reveal].on .line > span,
+.js .line.on > span { transform: none; }
+
+/* A hairline that draws itself across rather than appearing */
+.js [data-draw] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1200ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-draw].on { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal],
+  .js [data-draw] { opacity: 1; transform: none; transition: none; }
+  .js .line > span { transform: none; transition: none; }
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-paper);
+  border: 1px solid var(--color-rule-2);
+  overflow: hidden;
+  isolation: isolate;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition:
+    color 420ms var(--ease),
+    border-color 420ms var(--ease);
+}
+
+/* The fill wipes up from the floor rather than fading in */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-lime);
+  transform: translateY(101%);
+  transition: transform 560ms var(--ease);
+}
+
+.btn:hover,
+.btn:focus-visible { color: var(--color-ink); border-color: var(--color-lime); }
+.btn:hover::before,
+.btn:focus-visible::before { transform: none; }
+.btn:active { transform: translateY(1px); }
+
+.btn--solid {
+  color: var(--color-ink);
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+}
+.btn--solid::before { background: var(--color-paper); }
+.btn--solid:hover,
+.btn--solid:focus-visible { color: var(--color-ink); border-color: var(--color-paper); }
+
+.sec--paper .btn { color: var(--color-on-paper); border-color: var(--color-rule-ink); }
+
+.btn-arrow { transition: transform 520ms var(--ease); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* A link underline draws in from the left and leaves to the right */
+.u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  padding-bottom: 2px;
+  transition:
+    background-size 520ms var(--ease),
+    color 320ms var(--ease);
+}
+.u:hover, .u:focus-visible { background-size: 100% 1px; color: var(--color-lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before, .btn-arrow, .u { transition: none; }
+}
+
+/* ============================================================
+   THE THREAD
+
+   One continuous line down the left of the page: the thread in the garment,
+   the production line, and the scroll position, all at once. It is the only
+   persistent chrome on the page and it is one pixel wide.
+   ============================================================ */
+
+.thread {
+  position: fixed;
+  left: calc(var(--gutter) + 1.25rem);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  z-index: 30;
+  display: none;
+  pointer-events: none;
+}
+@media (min-width: 1100px) {
+  .js .thread { display: block; }
+}
+
+.thread-line { position: absolute; inset: 0; background: var(--color-rule); }
+.thread-run {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--color-lime) 0%,
+    var(--color-lime) 82%,
+    var(--color-lime-hot) 100%
+  );
+  transform: scaleY(var(--scroll, 0));
+  transform-origin: top;
+}
+
+/* The needle: the point the thread has reached */
+.thread-eye {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--scroll, 0) * 100%);
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--color-lime-hot);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(178, 209, 46, 0.16);
+}
+
+/* Set along the thread rather than across it. Horizontal, this label is wide
+   enough to run under the first column of body copy on a 1100px screen; turned
+   on its side it lives in the margin and can never reach the text. */
+.thread-where {
+  position: absolute;
+  left: -0.5rem;
+  top: calc(var(--scroll, 0) * 100%);
+  transform: translate(-100%, -50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-smoke-2);
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+}
+.js.is-moving .thread-where { opacity: 1; }
+
+/* Standing over a light band, a white hairline and an acid-green run both
+   disappear. The whole thread inverts with the bar. */
+.on-light .thread-line { background: var(--color-rule-ink); }
+.on-light .thread-run { background: var(--color-lime-ink); }
+.on-light .thread-where { color: var(--color-on-paper-2); }
+.on-light .thread-eye {
+  background: var(--color-lime-ink);
+  box-shadow: 0 0 0 4px rgba(79, 95, 14, 0.18);
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem var(--gutter);
+  transition:
+    background-color 600ms var(--ease),
+    border-color 600ms var(--ease),
+    padding 600ms var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.js .bar.is-stuck {
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--color-rule);
+  padding-block: 0.625rem;
+}
+
+/* Without script the bar never learns what it is standing on, and it crosses
+   a paper band further down. So it carries its own ground from the start: the
+   opening loses a transparent bar, which is a smaller loss than a nav nobody
+   can read. */
+html:not(.js) .bar {
+  background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--color-rule);
+}
+
+/* over a light band the bar has to read against it */
+.js .bar.is-light { color: var(--color-on-paper); }
+.js .bar.is-light.is-stuck {
+  background: color-mix(in srgb, var(--color-paper) 76%, transparent);
+  border-bottom-color: var(--color-rule-ink);
+}
+.js .bar.is-light .bar-link { color: var(--color-on-paper-2); }
+.js .bar.is-light .bar-burger { border-color: var(--color-rule-ink); }
+
+/* The mark, in two inkings stacked on one another: paper strokes for the dark
+   page, ink strokes for the paper band. Only one is ever opaque. */
+.bar-mark {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(104px, 11vw, 136px);
+}
+.bar-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 400ms var(--ease);
+}
+.bar-mark .bar-mark-light { position: absolute; inset: 0; opacity: 0; }
+.bar-mark:hover .bar-mark-dark { opacity: 0.74; }
+
+.js .bar.is-light .bar-mark .bar-mark-dark { opacity: 0; }
+.js .bar.is-light .bar-mark .bar-mark-light { opacity: 1; }
+.js .bar.is-light .bar-mark:hover .bar-mark-light { opacity: 0.74; }
+
+.bar-links { display: none; margin-left: auto; gap: 2rem; align-items: center; }
+.bar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  transition: color 360ms var(--ease);
+}
+.bar-link:hover { color: var(--color-lime); }
+
+.bar-act { display: none; }
+
+.bar-burger {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-rule-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 940px) {
+  .bar-links, .bar-act { display: flex; }
+  .bar-burger, .menu { display: none; }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: var(--color-ink);
+  display: grid;
+  align-content: center;
+  padding: 6rem var(--gutter) 3rem;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 800ms var(--ease);
+  visibility: hidden;
+}
+.menu[data-open] { clip-path: inset(0 0 0 0); visibility: visible; }
+
+.menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 56px;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease),
+    transform 600ms var(--ease);
+}
+.menu[data-open] .menu-link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(140ms + var(--i) * 70ms);
+}
+.menu-link .num { font-size: 0.75rem; color: var(--color-lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar, .menu, .menu-link, .bar-mark img, .bar-link { transition: none; }
+}
+
+/* ============================================================
+   THE OPENING
+   ============================================================ */
+
+.open {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  /* was a flat 8rem/5rem, which was 208px of air the opening no longer has
+     to spend. The floors still clear the bar at the top and the meta row at
+     the foot. */
+  padding-block: clamp(6rem, 10svh, 8rem) clamp(3.5rem, 6svh, 5rem);
+  overflow: hidden;
+}
+
+/* A slow light on the floor, warmest where the pointer is. It is one radial
+   gradient and it never repaints anything but itself. */
+.open-light {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    38rem 38rem at var(--mx, 50%) var(--my, 42%),
+    rgba(178, 209, 46, 0.1),
+    rgba(178, 209, 46, 0.03) 42%,
+    transparent 68%
+  );
+  pointer-events: none;
+  transition: opacity 1200ms var(--ease);
+}
+
+.open-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  opacity: 0.5;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
+}
+
+/* The opening now carries a masthead AND a full-scale headline, so its rhythm
+   answers to the height of the screen as well as the width. */
+.open-in {
+  position: relative;
+  display: grid;
+  gap: clamp(1.25rem, min(2.4vw, 3.2svh), 2.25rem);
+}
+
+/* ---- the house's name, set rather than placed -----------------------
+   The logo file is a hand-painted mark on white. Dropped at the top of the
+   page it was a white brick, and it sat directly under the same mark in the
+   bar. So the bar keeps the mark and the opening gets this: the name in our
+   own lettering, a Didone hand-set the way the mark is hand-painted. Letters
+   come off the baseline and off the vertical, one carries the house green,
+   one is cut back to an outline, and a tacked seam runs under the word. */
+.wm { display: grid; justify-items: start; gap: clamp(0.5rem, 1.1vw, 1.15rem); }
+
+.wm-sup {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.85vw, 0.9375rem);
+  letter-spacing: 0.52em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  padding-left: 0.3em;
+}
+
+.wm-word {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* The name is the masthead now, so it is sized against the column rather
+     than against the headline. Measured on the rendered element -- not in a
+     canvas, which misses the variable face's optical sizing -- "RIVAEM" plus
+     its tracking runs 4.43x the font size. The column tops out at 1128px
+     because the wrap stops growing at 82rem, so the ceiling is 15.25rem:
+     1081px of word, and the rest is headroom for the rotations and the seam
+     overhang. Raise the ceiling and the M walks off the right margin.
+
+     The svh term is the other constraint: a masthead this size and a headline
+     at full scale only share one screen if the name gives way on a short
+     viewport. A laptop at 800px gets 208px of name instead of 230. */
+  font-size: clamp(3.2rem, min(18vw, 26svh), 15.25rem);
+  line-height: 0.88;
+  /* the letters are rotated, so they need a little more room between them
+     than a Didone normally wants, or the A and the E foul each other */
+  letter-spacing: 0.012em;
+  color: var(--color-paper);
+}
+
+.wm-l {
+  display: inline-block;
+  transform: translateY(var(--dy, 0em)) rotate(var(--rot, 0deg));
+  transform-origin: 50% 88%;
+}
+.wm-l:nth-child(1) { --dy: 0.018em;  --rot: -2.4deg; }
+.wm-l:nth-child(2) { --dy: -0.052em; --rot: 1.7deg; }
+.wm-l:nth-child(3) { --dy: 0.042em;  --rot: -1.3deg; color: var(--color-lime); }
+.wm-l:nth-child(4) { --dy: -0.038em; --rot: 2.5deg; }
+.wm-l:nth-child(5) {
+  --dy: 0.055em; --rot: -1.7deg;
+  color: transparent;
+  -webkit-text-stroke-color: var(--color-lime);
+  -webkit-text-stroke-width: max(1.5px, 0.018em);
+}
+.wm-l:nth-child(6) { --dy: -0.022em; --rot: 1.1deg; }
+
+/* a browser without text-stroke must not be handed an invisible letter */
+@supports not (-webkit-text-stroke: 1px red) {
+  .wm-l:nth-child(5) { color: var(--color-paper); }
+}
+
+/* the seam: tacked under the name, drawn left to right */
+.wm-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -0.06em;
+  /* em, so it tracks the letter -- but shallow: at the masthead size 0.2em
+     put the seam 49px down, straight through the headline underneath */
+  bottom: -0.055em;
+  border-top: max(2px, 0.009em) dashed var(--color-lime);
+  opacity: 0.6;
+  transform-origin: 0 50%;
+}
+
+/* The block itself does not rise -- the letters do, one after another, so the
+   name assembles the way everything else on this page does. */
+.js .wm[data-reveal] { opacity: 1; transform: none; }
+.js .wm .wm-l {
+  opacity: 0;
+  transform: translateY(calc(var(--dy, 0em) + 0.42em)) rotate(var(--rot, 0deg));
+}
+.js .wm.on .wm-l {
+  opacity: 1;
+  transform: translateY(var(--dy, 0em)) rotate(var(--rot, 0deg));
+  transition:
+    opacity 700ms var(--ease) calc(var(--i, 0) * 72ms),
+    transform 1000ms var(--ease) calc(var(--i, 0) * 72ms);
+}
+.js .wm .wm-word::after { transform: scaleX(0); }
+.js .wm.on .wm-word::after {
+  transform: none;
+  transition: transform 900ms var(--ease) 460ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .wm .wm-l,
+  .js .wm.on .wm-l {
+    opacity: 1;
+    transform: translateY(var(--dy, 0em)) rotate(var(--rot, 0deg));
+    transition: none;
+  }
+  .js .wm .wm-word::after,
+  .js .wm.on .wm-word::after { transform: none; transition: none; }
+}
+
+.open-h1 { max-width: 16ch; }
+
+.open-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  align-items: baseline;
+}
+
+.open-acts { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+
+.open-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.25rem, 3vh, 2.25rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.scroll-cue { display: flex; align-items: center; gap: 0.75rem; }
+.scroll-cue-track {
+  width: 1px;
+  height: 46px;
+  background: var(--color-rule-2);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue-track::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40%;
+  background: var(--color-lime);
+}
+.js .scroll-cue-track::after { animation: cue 2.4s var(--ease-both) infinite; }
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  55%, 100% { transform: translateY(250%); }
+}
+
+/* ============================================================
+   THE STATEMENT
+   ============================================================ */
+
+.say-in { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+.say-h2 { max-width: 15ch; }
+
+.say-cols {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 3rem);
+}
+@media (min-width: 760px) {
+  .say-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.say-cell { display: grid; gap: 0.875rem; align-content: start; padding-top: 1.25rem; border-top: 1px solid var(--color-rule); }
+.say-cell .copy { max-width: 34ch; }
+
+/* ============================================================
+   THE FLOOR
+
+   Eight stations. On a wide screen the stage pins and the line moves through
+   it: you stand still and the work comes past, which is what being on a floor
+   actually feels like. On a narrow screen it unrolls as eight blocks, because
+   pinning a viewport on a phone is a way to lose people.
+   ============================================================ */
+
+.floor { position: relative; background: var(--color-ink); }
+
+.floor-head {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(4rem, 9vh, 7rem) clamp(2rem, 4vh, 3rem);
+}
+
+.floor-track { position: relative; }
+
+.floor-stage { position: relative; }
+
+.floor-plate { position: relative; }
+
+/* the belt only earns its place where the stage is pinned; stacked, the
+   scrollbar already says where you are */
+.belt-wrap { display: none; }
+
+.st {
+  position: relative;
+  padding-block: clamp(3rem, 7vh, 5rem);
+  border-top: 1px solid var(--color-rule);
+}
+
+.st-in {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.st-say { display: grid; gap: 1rem; align-content: center; }
+.st-no { display: flex; align-items: baseline; gap: 0.875rem; }
+.st-no b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1;
+  color: var(--color-lime);
+}
+.st-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-smoke-2);
+}
+.st-out i { width: 18px; height: 1px; background: var(--color-lime); font-style: normal; }
+
+.st-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.st-art svg { width: 91%; height: auto; }
+
+/* the machine's own grid, behind the drawing */
+.st-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+  background-size: 2.25rem 2.25rem;
+  opacity: 0.4;
+}
+
+@media (min-width: 900px) {
+  .st-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(2rem, 5vw, 5rem); }
+}
+
+/* --- the pinned version, wide screens only --- */
+@media (min-width: 1100px) {
+  .js .floor-track { height: calc(var(--n, 8) * 86vh); }
+
+  .js .floor-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-block: 5.5rem 2.5rem;
+  }
+
+  .js .floor-plate { height: 100%; }
+  .js .belt-wrap { display: block; }
+
+  .js .st {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    padding-block: 0;
+    border-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 620ms var(--ease),
+      visibility 0s linear 620ms;
+  }
+  .js .st.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 620ms var(--ease),
+      visibility 0s;
+  }
+
+  /* the content of the active station lifts into place; the one leaving does
+     not animate out, it just goes, so the two never cross */
+  .js .st .st-say > *,
+  .js .st .st-art {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  .js .st.is-on .st-say > *,
+  .js .st.is-on .st-art {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 760ms var(--ease),
+      transform 900ms var(--ease);
+    transition-delay: calc(var(--j, 0) * 70ms);
+  }
+}
+
+/* --- the belt: eight ticks that fill as the line runs --- */
+.belt {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: clamp(1.75rem, 3vh, 2.5rem);
+}
+.belt li { display: block; }
+
+.belt-tick {
+  position: relative;
+  width: 100%;
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  /* not-yet-reached, reached, and here: three steps of legible grey into the
+     accent, rather than one illegible grey */
+  color: var(--color-smoke-2);
+  text-align: left;
+  min-height: 44px;
+  transition: color 500ms var(--ease);
+}
+.belt-tick::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  height: 1px;
+  width: 100%;
+  background: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease);
+}
+.belt-tick.done::before { transform: none; }
+.belt-tick.done { color: var(--color-smoke); }
+.belt-tick.now { color: var(--color-lime); }
+.belt-tick:hover { color: var(--color-paper); }
+
+/* the names only fit once there is room for them */
+.belt-name {
+  display: none;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1280px) { .belt-name { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* The floor does not pin. Pinning is not in itself motion, but the stage
+     only works because one station is shown at a time -- and with the
+     cross-fade switched off, every station marked in at once would stack eight
+     deep in the same box. Unpinned it is the phone layout: eight blocks, in
+     order. These rules sit after the min-width:1100px block on purpose; a
+     media query adds no specificity, so source order is what decides. */
+  .js .floor-track { height: auto; }
+  .js .floor-stage { position: static; height: auto; display: block; padding-block: 0; }
+  .js .floor-plate { height: auto; }
+  .js .belt-wrap { display: none; }
+  .js .st {
+    position: relative;
+    inset: auto;
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    padding-block: clamp(3rem, 7vh, 5rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .js .st,
+  .js .st .st-say > *,
+  .js .st .st-art,
+  .belt-tick, .belt-tick::before { transition: none; }
+  .js .st .st-say > *,
+  .js .st .st-art { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   THE DRAWINGS
+
+   Every station's scene is one SVG of hairlines. They animate only while
+   their station is on screen, and every rule is behind html.js.
+   ============================================================ */
+
+.art { overflow: visible; }
+.art .ln { fill: none; stroke: var(--color-smoke-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.art .hot { fill: none; stroke: var(--color-lime); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.art .fill-dim { fill: rgba(244, 244, 241, 0.05); stroke: none; }
+.art .dot { fill: var(--color-lime); stroke: none; }
+.art .txt {
+  fill: var(--color-smoke-2);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.js .art .dash { stroke-dasharray: 5 4; }
+.js .is-on .art .dash { animation: march 1.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -9; } }
+
+.js .art .trace { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .is-on .art .trace {
+  animation: trace 1400ms var(--ease) forwards;
+  animation-delay: calc(240ms + var(--p, 0) * 90ms);
+}
+@keyframes trace { to { stroke-dashoffset: 0; } }
+
+.js .is-on .art .sweep { animation: sweep 4.6s var(--ease-both) infinite; }
+@keyframes sweep {
+  0%, 8% { transform: translateX(0); }
+  52% { transform: translateX(var(--sweep, 60px)); }
+  96%, 100% { transform: translateX(0); }
+}
+
+.js .is-on .art .bob { animation: bob 0.5s var(--ease-both) infinite; }
+@keyframes bob { 50% { transform: translateY(5px); } }
+
+.js .is-on .art .turn { animation: turn 3.2s linear infinite; transform-origin: var(--o, 50% 50%); }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.js .is-on .art .pulse { animation: pulse 2.6s var(--ease-both) infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+
+.js .is-on .art .rise { animation: rise 4.4s var(--ease-both) infinite; }
+@keyframes rise { 50% { transform: translateY(-10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* These have to match `.js .is-on .art .x`, not `.js .art .x`: the shorter
+     selector is one class less specific than the rule it is trying to cancel,
+     so it silently loses and the drawing keeps moving. */
+  .js .art .dash,
+  .js .is-on .art .dash { stroke-dasharray: 5 4; animation: none; }
+  .js .art .trace,
+  .js .is-on .art .trace {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .js .is-on .art .sweep,
+  .js .is-on .art .bob,
+  .js .is-on .art .turn,
+  .js .is-on .art .pulse,
+  .js .is-on .art .rise { animation: none; }
+
+  /* the scroll cue's travelling bar */
+  .js .scroll-cue-track::after { animation: none; }
+}
+
+/* ============================================================
+   THE ASSEMBLY
+
+   Five flat pattern pieces, scattered in space, that fold into one garment as
+   the section is scrolled. The only 3D on the page, and it is the right place
+   for it: this is literally what the floor does.
+   ============================================================ */
+
+.asm { position: relative; background: var(--color-ink-2); }
+.asm-track { position: relative; }
+
+.asm-stage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  padding-block: clamp(4rem, 9vh, 6rem);
+}
+
+/* Pinned only where a viewport can actually hold the scene and the writing
+   side by side. Stacked into one column on a phone they are ~890px tall, so
+   pinning to 100svh would quietly crop the bottom of it -- and worse on a
+   short handset. Below this the section simply scrolls past, and the garment
+   closes as it crosses the screen instead. */
+@media (min-width: 1100px) {
+  .js .asm-track { height: 300vh; }
+  .js .asm-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 0;
+  }
+}
+
+.asm-in {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 1100px) {
+  .asm-in { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+}
+
+.asm-say { display: grid; gap: 1.25rem; align-content: center; }
+
+.asm-steps { display: grid; gap: 0.625rem; margin-top: 0.5rem; }
+.asm-step {
+  display: flex;
+  gap: 0.875rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-smoke-2);
+  transition: color 520ms var(--ease);
+}
+.asm-step.on { color: var(--color-paper); }
+.asm-step.on span:first-child { color: var(--color-lime); }
+
+.asm-scene {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 68svh;
+  margin-inline: auto;
+  width: 100%;
+  perspective: 1400px;
+  perspective-origin: 50% 44%;
+}
+
+.asm-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* the whole assembly turns a little as it closes, so it reads as an object
+     in a room and not as a diagram */
+  transform: rotateX(calc(16deg - var(--p, 0) * 12deg))
+             rotateZ(calc(-8deg + var(--p, 0) * 8deg));
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  --q: calc(1 - var(--p, 0));
+  transform:
+    translate3d(
+      calc(var(--dx, 0px) * var(--q)),
+      calc(var(--dy, 0px) * var(--q)),
+      /* a resting depth so the five pieces do not z-fight once they close */
+      calc(var(--dz, 0px) * var(--q) + var(--z0, 0px))
+    )
+    rotateX(calc(var(--rx, 0deg) * var(--q)))
+    rotateY(calc(var(--ry, 0deg) * var(--q)))
+    rotateZ(calc(var(--rz, 0deg) * var(--q)));
+  /* Scattered, a piece is still a real object in the room, not a ghost: it
+     starts legible and gains presence as it closes. The first build started
+     at 0.35 and the cut lines were invisible until the fold was half done. */
+  opacity: calc(0.58 + var(--p, 0) * 0.42);
+}
+.pane svg { width: 100%; height: 100%; overflow: visible; }
+
+/* The cut line is the edge of the cloth, so it is the brightest thing in the
+   scene and it thickens slightly as the piece arrives. The fill comes up with
+   it, so five transparent outlines resolve into one solid garment. */
+.pane .cut {
+  fill: rgba(244, 244, 241, calc(0.035 + var(--p, 0) * 0.055));
+  stroke: var(--color-smoke);
+  stroke-width: calc(1.2 + var(--p, 0) * 0.3);
+  vector-effect: non-scaling-stroke;
+}
+/* The seam is the only green in the scene. It is faint while the pieces are
+   apart -- there is no seam yet -- and full once they are joined. */
+.pane .seam { fill: none; stroke: var(--color-lime); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; opacity: calc(0.22 + var(--p, 0) * 0.78); }
+.pane .mark { fill: none; stroke: var(--color-smoke-2); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.6; }
+
+.asm-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  opacity: calc(0.55 - var(--p, 0) * 0.4);
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .asm-track { height: auto; }
+  .js .asm-stage { position: static; height: auto; padding-block: clamp(4rem, 9vh, 7rem); }
+  .asm-world, .pane { transform: none; }
+  .pane { opacity: 1; position: relative; }
+  .asm-scene { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; aspect-ratio: auto; perspective: none; }
+  .pane svg { height: auto; }
+  .asm-step { transition: none; }
+}
+
+/* ============================================================
+   SPEC IT
+   ============================================================ */
+
+.spec-in { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+@media (min-width: 980px) {
+  .spec-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.spec-say { display: grid; gap: 1.25rem; }
+
+.spec-asks { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); margin-top: 0.5rem; }
+
+.choice { display: grid; gap: 0.875rem; }
+.choice-legend { color: var(--color-smoke-2); }
+.choice-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+  position: relative;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--color-rule-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-smoke);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 380ms var(--ease), border-color 380ms var(--ease);
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-lime);
+  transform: translateY(101%);
+  transition: transform 460ms var(--ease);
+}
+.chip:hover { color: var(--color-paper); border-color: var(--color-rule-2); }
+.chip[aria-checked="true"] { color: var(--color-ink); border-color: var(--color-lime); }
+.chip[aria-checked="true"]::before { transform: none; }
+
+.pack {
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.pack-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.pack-flat {
+  aspect-ratio: 5 / 4;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  border: 1px solid var(--color-rule);
+}
+.pack-flat svg { width: 72%; height: auto; }
+.pack-flat .flat { fill: none; stroke: var(--color-paper); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.js .pack-flat .flat path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace 720ms var(--ease) forwards;
+  animation-delay: calc(var(--p, 0) * 60ms);
+}
+
+.pack-rows { display: grid; gap: 0.625rem; }
+.pack-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.pack-row dt { color: var(--color-smoke-2); text-transform: uppercase; font-size: var(--t-mono); letter-spacing: 0.14em; }
+.pack-row dd { color: var(--color-paper); margin: 0; }
+
+.route { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+.route-stop {
+  padding: 0.5rem 0.125rem 0.4375rem;
+  border-top: 2px solid var(--color-ink-4);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-smoke-2);
+  text-align: center;
+  transition: color 460ms var(--ease), border-color 460ms var(--ease);
+}
+.route-stop.lit { border-top-color: var(--color-lime); color: var(--color-smoke); }
+.route-stop b { display: block; font-weight: 500; font-size: 0.6875rem; color: inherit; }
+.route-stop.lit b { color: var(--color-lime); }
+
+@media (max-width: 640px) {
+  .route-stop span { display: none; }
+  .pack-row { grid-template-columns: 7rem minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .chip::before, .route-stop { transition: none; }
+  .js .pack-flat .flat path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+
+/* ============================================================
+   THE BENCHES
+
+   Who is on the floor. This is the part that has to make a good maker want to
+   stand at one of them.
+   ============================================================ */
+
+.bench-in { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+
+.bench-list { display: grid; }
+.bench {
+  position: relative;
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--color-rule-ink);
+  align-items: baseline;
+}
+@media (min-width: 820px) {
+  /* the craft column is wide enough for the longest craft on one line:
+     a name that breaks as "Product / development" reads as a layout fault */
+  .bench { grid-template-columns: 3rem minmax(0, 19rem) minmax(0, 1fr); }
+}
+.bench:last-child { border-bottom: 1px solid var(--color-rule-ink); }
+
+.bench-no {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-lime-ink);
+}
+.bench-k { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -0.015em; }
+.bench-v { font-size: 0.9375rem; line-height: 1.65; font-weight: 300; color: var(--color-on-paper-2); max-width: 54ch; }
+
+/* a hairline that runs the width of the row on hover, like a tailor's chalk */
+.bench::after {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  height: 1px;
+  width: 100%;
+  background: var(--color-lime-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease);
+}
+.bench:hover::after { transform: none; }
+
+/* ============================================================
+   DRIPPR
+   ============================================================ */
+
+.drip-in { display: grid; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+@media (min-width: 900px) {
+  .drip-in { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+}
+.drip-say { display: grid; gap: 1.25rem; }
+
+.drip-card {
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  text-align: center;
+  transition: border-color 600ms var(--ease);
+}
+.drip-card:hover { border-color: var(--color-rule-2); }
+.drip-card img { width: clamp(96px, 20vw, 136px); height: auto; }
+
+/* ============================================================
+   THE CLOSE
+   ============================================================ */
+
+.close-in { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 860px) {
+  .close-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+.close-h2 { max-width: 13ch; }
+
+.foot { border-top: 1px solid var(--color-rule); padding-block: clamp(3rem, 6vh, 4.5rem) 2rem; }
+
+.foot-in { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+@media (min-width: 880px) {
+  .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+
+.foot-mark img { width: clamp(150px, 22vw, 200px); height: auto; margin-bottom: 1.25rem; }
+
+.foot-cols {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; }
+.foot-k { margin-bottom: 0.5rem; }
+.foot-v {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--color-smoke);
+  padding-block: 0.5625rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.foot-parent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  transition: color 360ms var(--ease);
+}
+.foot-parent img { width: 30px; height: 30px; border-radius: 50%; background: var(--color-paper); }
+.foot-parent:hover { color: var(--color-lime); }
+
+.foot-end {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+}
