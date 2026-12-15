@@ -1,5 +1,8 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
-import { Container, SectionHead, btnPrimary } from "./ui";
+import { Container, Eyebrow, btnPrimary } from "./ui";
 
 // Capabilities — B2B Service PDF, pages 3 to 7.
 const services = [
@@ -49,23 +52,98 @@ const services = [
   },
 ];
 
-export default function Services() {
-  return (
-    <section id="services" className="bg-white py-16 sm:py-20 lg:py-24">
-      <Container>
-        <SectionHead
-          eyebrow="What we do"
-          title="Everything your brand needs, under one roof."
-          intro="Manufacturing, OEM, printing, embroidery and packaging. Use one service or all of them."
-        />
+const arrowBtn =
+  "flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30";
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+// One card per slide: full width minus a peek on phones, two on tablets, three on desktop.
+const slide =
+  "w-[86%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]";
+
+export default function Services() {
+  const track = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = track.current;
+    update();
+    window.addEventListener("resize", update);
+    el?.addEventListener("scrollend", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      el?.removeEventListener("scrollend", update);
+    };
+  }, [update]);
+
+  // Move one "page" of cards (3 on desktop, 2 on tablet, 1 on phone) and land exactly on a card edge.
+  const go = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const cards = Array.from(el.children) as HTMLElement[];
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    const perPage = Math.max(1, Math.round(el.clientWidth / step));
+    const current = Math.round(el.scrollLeft / step);
+    const target = Math.min(Math.max(current + dir * perPage, 0), cards.length - perPage);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: cards[target].offsetLeft - cards[0].offsetLeft, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  // Rendered twice: beside the label on phones, under the intro on desktop.
+  // Only one is ever displayed, so screen readers only ever meet one pair.
+  const arrows = (className: string) => (
+    <div className={`gap-2 ${className}`}>
+      <button type="button" onClick={() => go(-1)} disabled={!canPrev} aria-label="Previous services" className={arrowBtn}>
+        <Icon name="arrowLeft" />
+      </button>
+      <button type="button" onClick={() => go(1)} disabled={!canNext} aria-label="Next services" className={arrowBtn}>
+        <Icon name="arrow" />
+      </button>
+    </div>
+  );
+
+  return (
+    <section id="services" className="bg-white py-10 sm:py-12 lg:py-16 [@media(max-height:820px)]:lg:py-10">
+      <Container>
+        <div className="flex items-end justify-between gap-6">
+          <div className="w-full max-w-2xl">
+            <div className="flex items-center justify-between gap-4">
+              <Eyebrow>What we do</Eyebrow>
+              {arrows("flex lg:hidden")}
+            </div>
+            <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05] tracking-[-0.01em]">
+              Everything your brand needs, under one roof.
+            </h2>
+          </div>
+          <div className="hidden shrink-0 flex-col items-end gap-4 lg:flex">
+            <p className="max-w-sm text-right text-base text-muted">
+              Manufacturing, OEM, printing, embroidery and packaging. Use one
+              service or all of them.
+            </p>
+            {arrows("flex")}
+          </div>
+        </div>
+
+        <div
+          ref={track}
+          onScroll={update}
+          tabIndex={0}
+          role="region"
+          aria-label="Our services"
+          className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] lg:mt-10 [@media(max-height:820px)]:lg:mt-6 [&::-webkit-scrollbar]:hidden"
+        >
           {services.map((s, i) => (
             <article
               key={s.title}
-              className="group overflow-hidden rounded-2xl border border-line bg-cream transition-[border-color,box-shadow] duration-300 hover:border-ink/25 hover:shadow-[0_12px_32px_-16px_rgba(21,21,21,0.25)]"
+              className={`${slide} group flex flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-colors duration-300 hover:border-ink/25`}
             >
-              <div className="aspect-[16/9] overflow-hidden bg-sand sm:aspect-[4/3]">
+              <div className="h-[clamp(140px,23svh,250px)] overflow-hidden bg-sand">
                 <img
                   src={s.image}
                   alt={s.alt}
@@ -76,7 +154,7 @@ export default function Services() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="p-6">
+              <div className="p-5 lg:p-6">
                 <span className="text-xs font-semibold text-olive">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -96,7 +174,7 @@ export default function Services() {
             </article>
           ))}
 
-          <div className="flex flex-col justify-between gap-10 rounded-2xl bg-ink p-8 text-white">
+          <div className={`${slide} flex flex-col justify-between gap-10 rounded-2xl bg-ink p-8 text-white`}>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lime">
                 Custom requirement?
