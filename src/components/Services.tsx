@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
-import { Container, Eyebrow, btnPrimary } from "./ui";
+import { Container, Eyebrow, btnPrimary, screen } from "./ui";
 
 // Capabilities — B2B Service PDF, pages 3 to 7.
 const services = [
@@ -109,7 +109,7 @@ export default function Services() {
   );
 
   return (
-    <section id="services" className="bg-white py-10 sm:py-12 lg:py-16 [@media(max-height:820px)]:lg:py-10">
+    <section id="services" className={`${screen} bg-white py-10 max-sm:tiny:py-5 sm:py-12 lg:py-16 [@media(max-height:820px)]:lg:py-10 [@media(max-height:760px)]:lg:py-7`}>
       <Container>
         <div className="flex items-end justify-between gap-6">
           <div className="w-full max-w-2xl">
@@ -117,7 +117,7 @@ export default function Services() {
               <Eyebrow>What we do</Eyebrow>
               {arrows("flex lg:hidden")}
             </div>
-            <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05] tracking-[-0.01em]">
+            <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] max-sm:tiny:mt-3 max-sm:tiny:text-[1.75rem] leading-[1.05] tracking-[-0.01em]">
               Everything your brand needs, under one roof.
             </h2>
           </div>
@@ -136,14 +136,14 @@ export default function Services() {
           tabIndex={0}
           role="region"
           aria-label="Our services"
-          className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] lg:mt-10 [@media(max-height:820px)]:lg:mt-6 [&::-webkit-scrollbar]:hidden"
+          className="mt-8 max-sm:tiny:mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] lg:mt-10 [@media(max-height:820px)]:lg:mt-6 [&::-webkit-scrollbar]:hidden"
         >
           {services.map((s, i) => (
             <article
               key={s.title}
               className={`${slide} group flex flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-colors duration-300 hover:border-ink/25`}
             >
-              <div className="h-[clamp(140px,23svh,250px)] overflow-hidden bg-sand">
+              <div className="h-[clamp(140px,22svh,250px)] overflow-hidden bg-sand [@media(max-height:760px)]:h-[136px] max-sm:tiny:h-[100px]">
                 <img
                   src={s.image}
                   alt={s.alt}
@@ -154,7 +154,7 @@ export default function Services() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="p-5 lg:p-6">
+              <div className="p-5 max-sm:tiny:p-4 lg:p-6">
                 <span className="text-xs font-semibold text-olive">
                   {String(i + 1).padStart(2, "0")}
                 </span>

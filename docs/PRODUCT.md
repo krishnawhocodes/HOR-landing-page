@@ -39,7 +39,8 @@ The previous dark, animated build was rejected by the client and is not a refere
 
 - **Simple, minimal, elegant B2B.** Light beige and white grounds, black type, the logo's lime as the one accent.
 - **Short copy.** One line where one line will do. Visitors don't read paragraphs.
-- **Hover effects only.** No scroll animation, pinning, parallax or reveal effects.
+- **Hover effects, plus one scroll effect.** The hero logo glides into the navbar as you scroll (asked for by the client, after westside.com). No other scroll animation, pinning, parallax or reveal effects.
+- **Every section fits one screen.** Each section is exactly one viewport tall below the navbar, with spacing that tightens on short screens.
 - **Few scrolls.** About five screens on desktop.
 
 ## Facts on hand (from the PDFs)

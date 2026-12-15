@@ -9,6 +9,9 @@ export const btnSecondary =
 export const btnDark =
   "inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-olive";
 
+/** Every section is exactly one screen tall (below the 68px header), content centred. */
+export const screen = "flex min-h-[calc(100svh-68px)] flex-col justify-center";
+
 export function Container({
   children,
   className = "",
@@ -50,7 +53,7 @@ export function SectionHead({
         </h2>
       </div>
       {intro ? (
-        <p className="max-w-sm text-base text-muted lg:text-right">{intro}</p>
+        <p className="hidden max-w-sm text-base text-muted sm:block lg:text-right">{intro}</p>
       ) : null}
     </div>
   );

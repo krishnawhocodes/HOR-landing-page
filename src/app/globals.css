@@ -3,6 +3,10 @@
 /* House of Rivaem — light, quiet B2B theme.
    Beige and white grounds, black type, the logo's lime as the one accent. */
 
+/* Short screens (small laptops, compact phones): used to trim spacing so each section still fits one screen. */
+@custom-variant short (@media (max-height: 760px));
+@custom-variant tiny (@media (max-height: 690px));
+
 @theme inline {
   --color-cream: #f6f3ec;
   --color-sand: #ece7db;
@@ -51,4 +55,16 @@
     background: var(--color-lime);
     color: var(--color-ink);
   }
+}
+
+/* Hero logo hand-off (see Header.tsx). Until the page is interactive the static
+   hero logo shows; after that a floating copy replaces it and travels to the navbar. */
+.fly-logo {
+  visibility: hidden;
+}
+html[data-flylogo] .fly-logo {
+  visibility: visible;
+}
+html[data-flylogo] .hero-logo-static {
+  visibility: hidden;
 }

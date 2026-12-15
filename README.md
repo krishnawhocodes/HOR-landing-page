@@ -32,8 +32,8 @@ src/
     globals.css       theme tokens (colours, fonts)
     icon.png          favicon (round logo)
   components/
-    Header.tsx        logo, anchor links, "Get a quote"
-    Hero.tsx          1. who we are + why partner with us
+    Header.tsx        navbar + the hero logo that glides into it on scroll
+    Hero.tsx          1. logo on production photos + why partner with us
     Services.tsx      2. what we do (five capabilities)
     Products.tsx      3. our collection + MOQ
     Process.tsx       4. how it works (six steps)
@@ -42,7 +42,9 @@ src/
     ui.tsx, Icon.tsx  shared bits
   lib/site.ts         phone, email, address, WhatsApp link helper
 public/
-  images/             logo, hero, service and product images (from the PDFs)
+  images/             logo, hero-bg (printing / labels / packaging), service and
+                      product images, all from the PDFs. Swap hero-bg.webp for a
+                      real photo of the unit when one is available.
   og.jpg              social share card
 ```
 
