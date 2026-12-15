@@ -42,7 +42,8 @@ src/
     ui.tsx, Icon.tsx  shared bits
   lib/site.ts         phone, email, address, WhatsApp link helper
 public/
-  images/             logo, hero-bg (printing / labels / packaging), service and
+  images/             logo (original colours), hero-bg (black-and-white:
+                      printing / labels / packaging), service and
                       product images, all from the PDFs. Swap hero-bg.webp for a
                       real photo of the unit when one is available.
   og.jpg              social share card

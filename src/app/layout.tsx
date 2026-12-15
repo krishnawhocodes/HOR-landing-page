@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
-const display = DM_Serif_Display({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-dm-serif",
+  variable: "--font-cormorant",
 });
 
 const sans = Inter({

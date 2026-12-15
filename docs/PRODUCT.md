@@ -37,7 +37,7 @@ The previous dark, animated build was rejected by the client and is not a refere
 
 ## Brand Commitments
 
-- **Simple, minimal, elegant B2B.** Light beige and white grounds, black type, the logo's lime as the one accent.
+- **Single colour, like westside.com.** Ivory and white grounds, black type, hairline rules, square buttons in small spaced capitals. No accent colour: the photos carry the colour. The logo is a registered mark: always show it in its original colours, never recoloured or outlined. That is why the hero photo is washed to ivory black-and-white.
 - **Short copy.** One line where one line will do. Visitors don't read paragraphs.
 - **Hover effects, plus one scroll effect.** The hero logo glides into the navbar as you scroll (asked for by the client, after westside.com). No other scroll animation, pinning, parallax or reveal effects.
 - **Every section fits one screen.** Each section is exactly one viewport tall below the navbar, with spacing that tightens on short screens.

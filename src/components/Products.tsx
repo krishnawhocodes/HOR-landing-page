@@ -1,5 +1,5 @@
 import Icon from "./Icon";
-import { Container, SectionHead, btnDark, screen } from "./ui";
+import { Container, SectionHead, btnPrimary, screen } from "./ui";
 import { site, whatsapp } from "@/lib/site";
 
 // The collection — Product Catalogue PDF, page 2.
@@ -17,15 +17,16 @@ export default function Products() {
     <section id="products" className={`${screen} bg-cream py-8 max-sm:short:py-5 sm:py-10 lg:py-12 [@media(max-height:760px)]:lg:py-6`}>
       <Container>
         <SectionHead
+          index="02"
           eyebrow="Our collection"
           title="Bulk-ready styles, ready for your label."
           intro="Clean silhouettes. Strong identity. Pick a style and make it yours."
         />
 
-        <ul className="mt-6 max-sm:short:mt-4 grid grid-cols-3 gap-x-3 gap-y-5 max-sm:tiny:gap-y-3 sm:gap-x-4 sm:gap-y-6 lg:mt-10 lg:grid-cols-6">
+        <ul className="mt-7 grid grid-cols-3 gap-x-3 gap-y-5 max-sm:short:mt-4 max-sm:tiny:gap-y-3 sm:gap-x-4 sm:gap-y-6 lg:mt-10 lg:grid-cols-6">
           {products.map((p) => (
             <li key={p.name} className="group">
-              <div className="aspect-[3/4] max-h-[23svh] max-sm:tiny:max-h-[17svh] lg:max-h-[34svh] w-full overflow-hidden rounded-xl bg-sand">
+              <div className="aspect-[3/4] max-h-[22svh] w-full overflow-hidden bg-sand max-sm:tiny:max-h-[16svh] lg:max-h-[34svh]">
                 <img
                   src={p.image}
                   alt={p.name}
@@ -33,27 +34,29 @@ export default function Products() {
                   height={800}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <p className="mt-2 text-sm font-semibold leading-tight sm:mt-3">{p.name}</p>
-              <p className="mt-0.5 hidden text-xs text-muted sm:block">{p.note}</p>
+              <p className="mt-2.5 text-[10px] font-medium uppercase leading-snug tracking-[0.16em] sm:mt-3 sm:text-[11px] sm:tracking-[0.2em]">
+                {p.name}
+              </p>
+              <p className="mt-1 hidden text-xs text-muted sm:block">{p.note}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-6 max-sm:short:mt-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 sm:p-5 sm:px-7 lg:mt-10">
-          <p className="flex flex-col gap-y-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-olive sm:text-xs">
+        <div className="mt-7 flex items-center justify-between gap-4 border-y border-line py-4 max-sm:short:mt-4 sm:py-5 lg:mt-10">
+          <p className="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:gap-x-5">
+            <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-muted sm:text-[11px]">
               Minimum order
             </span>
-            <span className="font-display text-xl leading-tight sm:text-2xl">{site.moq}</span>
+            <span className="font-display text-[1.6rem] font-medium leading-none sm:text-3xl">{site.moq}</span>
           </p>
           <a
             href={whatsapp("Hi House of Rivaem, please share your product catalogue.")}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${btnDark} shrink-0 px-4 sm:px-6`}
+            className={`${btnPrimary} shrink-0 max-sm:px-4 max-sm:tracking-[0.14em]`}
           >
             <span className="sm:hidden">Catalogue</span>
             <span className="hidden sm:inline">Request the full catalogue</span>

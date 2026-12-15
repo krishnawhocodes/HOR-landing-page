@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
-import { Container, Eyebrow, btnPrimary, screen } from "./ui";
+import { Container, Eyebrow, btnLight, h2, screen } from "./ui";
 
 // Capabilities — B2B Service PDF, pages 3 to 7.
 const services = [
@@ -53,11 +53,11 @@ const services = [
 ];
 
 const arrowBtn =
-  "flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30";
+  "flex h-11 w-11 items-center justify-center border border-ink/20 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-25";
 
 // One card per slide: full width minus a peek on phones, two on tablets, three on desktop.
 const slide =
-  "w-[86%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]";
+  "w-[86%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]";
 
 export default function Services() {
   const track = useRef<HTMLDivElement>(null);
@@ -114,15 +114,15 @@ export default function Services() {
         <div className="flex items-end justify-between gap-6">
           <div className="w-full max-w-2xl">
             <div className="flex items-center justify-between gap-4">
-              <Eyebrow>What we do</Eyebrow>
+              <Eyebrow index="01">What we do</Eyebrow>
               {arrows("flex lg:hidden")}
             </div>
-            <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] max-sm:tiny:mt-3 max-sm:tiny:text-[1.75rem] leading-[1.05] tracking-[-0.01em]">
+            <h2 className={`mt-4 ${h2} max-sm:tiny:mt-3 max-sm:tiny:text-[2rem]`}>
               Everything your brand needs, under one roof.
             </h2>
           </div>
-          <div className="hidden shrink-0 flex-col items-end gap-4 lg:flex">
-            <p className="max-w-sm text-right text-base text-muted">
+          <div className="hidden shrink-0 flex-col items-end gap-5 lg:flex">
+            <p className="max-w-sm text-right text-[15px] leading-relaxed text-muted">
               Manufacturing, OEM, printing, embroidery and packaging. Use one
               service or all of them.
             </p>
@@ -136,14 +136,11 @@ export default function Services() {
           tabIndex={0}
           role="region"
           aria-label="Our services"
-          className="mt-8 max-sm:tiny:mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] lg:mt-10 [@media(max-height:820px)]:lg:mt-6 [&::-webkit-scrollbar]:hidden"
+          className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-1 [scrollbar-width:none] max-sm:tiny:mt-5 lg:mt-12 [@media(max-height:820px)]:lg:mt-7 [&::-webkit-scrollbar]:hidden"
         >
           {services.map((s, i) => (
-            <article
-              key={s.title}
-              className={`${slide} group flex flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-colors duration-300 hover:border-ink/25`}
-            >
-              <div className="h-[clamp(140px,22svh,250px)] overflow-hidden bg-sand [@media(max-height:760px)]:h-[136px] max-sm:tiny:h-[100px]">
+            <article key={s.title} className={`${slide} group flex flex-col`}>
+              <div className="h-[clamp(150px,25svh,290px)] overflow-hidden bg-sand [@media(max-height:760px)]:h-[140px] max-sm:tiny:h-[104px]">
                 <img
                   src={s.image}
                   alt={s.alt}
@@ -151,22 +148,26 @@ export default function Services() {
                   height={600}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="p-5 max-sm:tiny:p-4 lg:p-6">
-                <span className="text-xs font-semibold text-olive">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-1 text-sm text-muted">{s.tagline}</p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {s.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full border border-line bg-white px-3 py-1 text-xs text-ink/80"
-                    >
+              <div className="flex-1 border-b border-line pb-5 pt-5 transition-colors duration-300 group-hover:border-ink max-sm:tiny:pb-3 max-sm:tiny:pt-3">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-display text-[1.6rem] font-medium leading-[1.1]">{s.title}</h3>
+                  <span className="text-[11px] tracking-[0.2em] text-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <p className="mt-1 font-display text-lg italic text-muted">{s.tagline}</p>
+                <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-[13px] text-ink/70">
+                  {s.items.map((item, j) => (
+                    <li key={item}>
                       {item}
+                      {j < s.items.length - 1 ? (
+                        <span aria-hidden="true" className="ml-2 text-ink/25">
+                          /
+                        </span>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -174,16 +175,14 @@ export default function Services() {
             </article>
           ))}
 
-          <div className={`${slide} flex flex-col justify-between gap-10 rounded-2xl bg-ink p-8 text-white`}>
+          <div className={`${slide} flex flex-col justify-between gap-8 bg-ink p-8 text-white`}>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lime">
-                Custom requirement?
-              </p>
-              <p className="mt-4 font-display text-[2rem] leading-[1.1]">
+              <Eyebrow light>Custom requirement</Eyebrow>
+              <p className="mt-5 font-display text-[2.1rem] font-medium leading-[1.05]">
                 Share your design or reference. We&rsquo;ll build it.
               </p>
             </div>
-            <a href="#contact" className={`${btnPrimary} self-start`}>
+            <a href="#contact" className={`${btnLight} self-start`}>
               Share your requirement
               <Icon name="arrow" />
             </a>
